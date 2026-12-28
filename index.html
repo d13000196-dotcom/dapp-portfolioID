@@ -109,6 +109,7 @@ img{max-width:100%;display:block}
   height:100%;
   background:linear-gradient(90deg,#287bff,#9dd3ff);
   box-shadow:0 0 15px #287bff;
+  transition:width .15s linear;
 }
 
 .loader-percentage{
@@ -732,16 +733,23 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 
 .certificate-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:18px;
+  align-items:stretch;
 }
 
-.certificate-card{padding:12px;cursor:pointer}
+.certificate-card{
+  padding:12px;
+  cursor:pointer;
+  min-width:0;
+}
 
 .certificate-image{
+  display:block;
   width:100%;
-  height:190px;
-  object-fit:cover;
+  height:auto;
+  aspect-ratio:16/10;
+  object-fit:contain;
   object-position:center;
   border-radius:13px;
   background:linear-gradient(135deg,#e6f1ff,#f9fbff);
@@ -749,7 +757,7 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 }
 
 .certificate-card:hover .certificate-image{
-  transform:scale(1.035);
+  transform:scale(1.025);
   filter:brightness(1.04);
 }
 
@@ -810,8 +818,9 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 
 .tech-grid{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:15px;
+  align-items:stretch;
 }
 
 .tech-card{
@@ -823,6 +832,7 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
   flex-direction:column;
   gap:12px;
   text-align:center;
+  min-width:0;
 }
 
 .tech-card i{
@@ -844,8 +854,9 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 
 .music-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:minmax(0,1fr);
   gap:18px;
+  max-width:560px;
 }
 
 .music-card{padding:17px}
@@ -881,7 +892,7 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 .spotify-player{
   display:block;
   width:100%;
-  height:152px;
+  height:352px;
   border:0;
   border-radius:12px;
   margin-top:15px;
@@ -1009,10 +1020,16 @@ body.sidebar-collapsed .collapse-btn i{transform:rotate(180deg)}
 
 /* =====================================
    REVEAL
+   FIX: elemen tetap terlihat jika GSAP
+   gagal dimuat. GSAP mengatur animasi
+   reveal hanya melalui satu mekanisme.
 ===================================== */
 
-.reveal{opacity:0;transform:translateY(30px)}
-body.motion-ready .reveal{opacity:1;transform:none}
+.reveal{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
 
 /* =====================================
    PROGRESS
@@ -1035,7 +1052,7 @@ body.motion-ready .reveal{opacity:1;transform:none}
 @media(max-width:1100px){
   .hero{padding:45px 35px}
   .hero-visual{width:55%;opacity:.85}
-  .project-grid,.certificate-grid{grid-template-columns:repeat(2,1fr)}
+  .project-grid,.certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:850px){
@@ -1067,7 +1084,7 @@ body.motion-ready .reveal{opacity:1;transform:none}
   .floating-card.bottom{bottom:12%}
 
   .about-grid{grid-template-columns:1fr}
-  .tech-grid{grid-template-columns:repeat(3,1fr)}
+  .tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(max-width:560px){
@@ -1083,19 +1100,15 @@ body.motion-ready .reveal{opacity:1;transform:none}
   .floating-card.bottom{right:8%;bottom:10%}
 
   .project-grid,.certificate-grid,.music-grid,.comment-grid{grid-template-columns:1fr}
-  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   .section{padding-top:75px}
   .section-heading{align-items:flex-start}
   .section-title{font-size:39px}
   .about-main{padding:25px}
   .footer{flex-direction:column;text-align:center}
-  .spotify-player{height:152px}
+  .spotify-player{height:352px}
 }
-
-/* =====================================
-   ACCESSIBILITY
-===================================== */
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
@@ -1606,13 +1619,13 @@ body.motion-ready .reveal{opacity:1;transform:none}
           <i class="fa-solid fa-music"></i>
         </div>
 
-        <h3>Music Session 01</h3>
+        <h3>CodingTime Playlist</h3>
         <p>My coding soundtrack.</p>
 
         <iframe
           class="spotify-player"
-          src="https://open.spotify.com/embed/track/4EoJ151oQ5jY48z4RhSE96?utm_source=generator"
-          title="Spotify Music Session 01"
+          src="https://open.spotify.com/embed/playlist/3XXwLc91K6JYhtotQO98S4"
+          title="DappakDev CodingTime Spotify Playlist"
           loading="lazy"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen>
@@ -1620,57 +1633,7 @@ body.motion-ready .reveal{opacity:1;transform:none}
 
         <div class="spotify-note">
           <i class="fa-brands fa-spotify"></i>
-          Spotify Player
-        </div>
-
-      </article>
-
-      <article class="glass-card music-card reveal">
-
-        <div class="music-art">
-          <i class="fa-solid fa-headphones"></i>
-        </div>
-
-        <h3>Music Session 02</h3>
-        <p>Another moment in my playlist.</p>
-
-        <iframe
-          class="spotify-player"
-          src="https://open.spotify.com/embed/track/4EoJ151oQ5jY48z4RhSE96?utm_source=generator"
-          title="Spotify Music Session 02"
-          loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-
-        <div class="spotify-note">
-          <i class="fa-brands fa-spotify"></i>
-          Spotify Player
-        </div>
-
-      </article>
-
-      <article class="glass-card music-card reveal">
-
-        <div class="music-art">
-          <i class="fa-solid fa-compact-disc"></i>
-        </div>
-
-        <h3>Music Session 03</h3>
-        <p>Soundtrack for creative sessions.</p>
-
-        <iframe
-          class="spotify-player"
-          src="https://open.spotify.com/embed/track/64qfw9JZl3RYCrq4Mn0WvT?utm_source=generator"
-          title="Spotify Music Session 03"
-          loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-
-        <div class="spotify-note">
-          <i class="fa-brands fa-spotify"></i>
-          Spotify Player
+          Spotify Playlist
         </div>
 
       </article>
@@ -1858,13 +1821,9 @@ function finishLoading(){
 const loadingInterval = setInterval(()=>{
 
   if(pageReady){
-
     loadProgress = Math.min(loadProgress + 8,100);
-
   }else{
-
     loadProgress = Math.min(loadProgress + Math.random()*3,90);
-
   }
 
   loaderProgress.style.width = loadProgress + "%";
@@ -1994,7 +1953,9 @@ document.querySelectorAll("[data-certificate]").forEach(card=>{
 
   card.addEventListener("click",()=>{
 
-    viewerImage.src=card.dataset.certificate;
+    const imagePath = card.dataset.certificate;
+
+    viewerImage.src = imagePath;
     imageViewer.classList.add("active");
     body.style.overflow="hidden";
 
@@ -2229,9 +2190,7 @@ function initThree(){
   window.addEventListener("resize",resizeThree);
 
   if("ResizeObserver" in window){
-
     new ResizeObserver(resizeThree).observe(canvas);
-
   }
 
   /* MOUSE INTERACTION */
@@ -2269,6 +2228,9 @@ try{
 
 /* =====================================
    08. GSAP
+   FIX: hanya satu animasi reveal.
+   Card stagger terpisah dihapus supaya
+   tidak bentrok dengan .reveal.
 ===================================== */
 
 if(window.gsap){
@@ -2317,18 +2279,18 @@ if(window.gsap){
       gsap.fromTo(
         element,
         {
-          opacity:0,
+          autoAlpha:0,
           y:35
         },
         {
-          opacity:1,
+          autoAlpha:1,
           y:0,
           duration:.9,
           ease:"power3.out",
           clearProps:"transform",
           scrollTrigger:{
             trigger:element,
-            start:"top 88%",
+            start:"top 90%",
             once:true
           }
         }
@@ -2336,25 +2298,10 @@ if(window.gsap){
 
     });
 
-    gsap.utils.toArray(
-      ".project-grid,.tech-grid,.certificate-grid"
-    ).forEach(grid=>{
+    /* Refresh after images and layout finish */
 
-      const cards=grid.children;
-
-      gsap.from(cards,{
-        opacity:0,
-        y:25,
-        stagger:.1,
-        duration:.7,
-        ease:"power2.out",
-        scrollTrigger:{
-          trigger:grid,
-          start:"top 85%",
-          once:true
-        }
-      });
-
+    window.addEventListener("load",()=>{
+      ScrollTrigger.refresh();
     });
 
   }
@@ -2427,12 +2374,9 @@ if(window.gsap){
 
     });
 
-    body.classList.add("motion-ready");
-
   }catch(error){
 
     console.warn("Motion library unavailable:",error);
-    body.classList.add("motion-ready");
 
   }
 
