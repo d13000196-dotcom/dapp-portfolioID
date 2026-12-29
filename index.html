@@ -31,17 +31,18 @@ nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px so
 .roles span:nth-child(1){background:#fff;transform:rotate(-1.5deg)}
 .roles span:nth-child(2){background:var(--red);color:#fff;transform:rotate(1.5deg)}
 .roles span:nth-child(3){background:var(--yellow);transform:rotate(-1deg)}
-.window{max-width:920px;margin:34px auto 0;background:#000;border:4px solid #000;box-shadow:10px 10px 0 var(--red);border-radius:18px;overflow:hidden;text-align:left}
-.window-head{background:var(--red);border-bottom:4px solid #000;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:19px}
-.win-btns{display:flex;gap:8px}.win-btns span{width:38px;height:38px;background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;font-weight:900}
+.window{max-width:430px;margin:30px auto 0;background:#000;border:4px solid #000;box-shadow:9px 9px 0 var(--red);border-radius:18px;overflow:hidden;text-align:left}
+.window-head{background:var(--red);border-bottom:4px solid #000;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:18px}
+.win-btns{display:flex;gap:7px}.win-btns span{width:34px;height:34px;background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;font-weight:900}
 .win-btns span:last-child{background:var(--red);color:#fff}
 .window-body{position:relative;background:#000}
-.window-body img{width:100%;height:min(560px,82vw);object-fit:cover;object-position:top;display:block}
-.sticker{position:absolute;background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:7px 13px;font-weight:900;transform:rotate(-3deg);z-index:3}
-.sticker.tl{top:18px;left:18px}.sticker.br{bottom:82px;right:18px;background:#FF8A7A;transform:rotate(2deg)}
-.name-marquee{position:absolute;left:0;right:0;bottom:24px;background:var(--yellow);color:#000;border-block:4px solid #000;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03);z-index:4}
-.name-marquee div{display:inline-block;padding:9px 0;font-family:'Archivo Black';font-size:clamp(24px,5vw,42px);animation:jalan 12s linear infinite}
-.checker{height:20px;background:repeating-conic-gradient(var(--red) 0 25%,#000 0 50%) 0 0/28px 28px;border-top:4px solid #000}
+.window-body img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block}
+.sticker{position:absolute;background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 11px;font-weight:900;font-size:14px;z-index:3}
+.sticker.tl{top:16px;left:16px;transform:rotate(-3deg)}
+.sticker.br{bottom:64px;right:16px;background:#FF8A7A;transform:rotate(2deg)}
+.sticker.name{left:16px;bottom:16px;background:var(--yellow);font-family:'Archivo Black';font-size:15px;animation:goyang 1.6s ease-in-out infinite}
+@keyframes goyang{0%,100%{transform:rotate(-2.5deg) translateX(0)}50%{transform:rotate(2deg) translateX(7px)}}
+.checker{height:18px;background:repeating-conic-gradient(var(--red) 0 25%,#000 0 50%) 0 0/26px 26px;border-top:4px solid #000}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:920px;margin:30px auto 0;text-align:left}
 .card{background:var(--navy);border:3px solid #000;box-shadow:7px 7px 0 #000;border-radius:16px;padding:22px}
 .card h3{color:var(--yellow);margin-bottom:10px}
@@ -81,8 +82,7 @@ section{padding:75px 5%;max-width:1200px;margin:auto}
 .project-num{font-family:'Archivo Black';font-size:52px;color:transparent;-webkit-text-stroke:2px var(--red);line-height:1}
 .project-card h3{font-family:'Archivo Black';font-size:26px;color:#fff;margin:12px 0 8px}
 .meme{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
-.meme .card{cursor:pointer}.meme svg{width:74px;height:74px;fill:var(--red)}
-.meme p{font-weight:800;margin-top:10px}
+.meme .card{cursor:pointer}.meme svg{width:74px;height:74px;fill:var(--red)}.meme p{font-weight:800;margin-top:10px}
 input,textarea{width:100%;padding:14px;border:3px solid #000;border-radius:10px;margin-bottom:14px;font-family:inherit;font-weight:600}
 #spidey{position:fixed;right:14px;top:90px;z-index:60;text-align:center;filter:drop-shadow(3px 3px 0 #000)}
 #spidey svg{width:42px;height:42px;fill:var(--red);stroke:#000;stroke-width:1.2}
@@ -113,8 +113,9 @@ footer{background:#000;text-align:center;padding:28px;font-weight:700}
 <div class="window-head"><span>Daffa.exe</span><div class="win-btns"><span>−</span><span>□</span><span>×</span></div></div>
 <div class="window-body">
 <img src="hero.png" alt="Daffa Andhika Praja">
-<span class="sticker tl">WEB DEV</span><span class="sticker br">Vibe Coder</span>
-<div class="name-marquee"><div>DAFFA ANDHIKA PRAJA ★ DAFFA ANDHIKA PRAJA ★ DAFFA ANDHIKA PRAJA ★&nbsp;</div></div>
+<span class="sticker tl">WEB DEV</span>
+<span class="sticker br">Vibe Coder</span>
+<span class="sticker name">DAFFA ANDHIKA PRAJA</span>
 </div><div class="checker"></div></div>
 
 <div class="hero-grid">
@@ -132,7 +133,6 @@ footer{background:#000;text-align:center;padding:28px;font-weight:700}
 
 <section id="certificate"><h2 class="sec-title">Certificate</h2><div class="cert-grid" id="certGrid"></div></section>
 <section id="project"><h2 class="sec-title">Project</h2><div class="grid" id="projectGrid"></div></section>
-
 <section id="galeri"><h2 class="sec-title">Spidey Meme</h2><div class="meme" id="memeGrid"></div></section>
 
 <section id="kontak"><h2 class="sec-title">Hubungi Saya</h2><div class="grid">
@@ -146,17 +146,23 @@ footer{background:#000;text-align:center;padding:28px;font-weight:700}
 
 <script>
 let audioCtx;
-function clickSound(){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
-const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
-o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(180,t+.07);
-f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);
-o.connect(f).connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.1);
-const b=audioCtx.createBuffer(1,audioCtx.sampleRate*.03,audioCtx.sampleRate),d=b.getChannelData(0);
-for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
-const n=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();
-n.buffer=b;nf.type='bandpass';nf.frequency.value=3200;ng.gain.value=.08;
-n.connect(nf).connect(ng).connect(audioCtx.destination);n.start(t)}
-document.addEventListener('click',e=>{if(e.target.closest('a,button,.cert,.project-card,.meme .card,.tag'))clickSound()});
+function clickSound(){
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const t=audioCtx.currentTime;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+  o.type='sine';o.frequency.setValueAtTime(880+Math.random()*120,t);
+  o.frequency.exponentialRampToValueAtTime(340,t+.055);
+  f.type='lowpass';f.frequency.value=1400;f.Q.value=6;
+  g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.085);
+  o.connect(f).connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.09);
+  const b=audioCtx.createBuffer(1,audioCtx.sampleRate*.018,audioCtx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+  const n=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();
+  n.buffer=b;nf.type='bandpass';nf.frequency.value=2400;nf.Q.value=1.2;ng.gain.value=.035;
+  n.connect(nf).connect(ng).connect(audioCtx.destination);n.start(t);
+}
+document.addEventListener('click',e=>{if(e.target.closest('a,button,.cert,.project-card,.meme .card,.tag,.sticker'))clickSound()});
 
 const spider='<svg viewBox="0 0 24 24"><path d="M12 7c1.7 0 3 1.6 3 3.6 0 2.3-1.3 4.4-3 4.4s-3-2.1-3-4.4C9 8.6 10.3 7 12 7zm0-4.5c1 0 1.8.9 1.8 2S13 6.5 12 6.5 10.2 5.6 10.2 4.5 11 2.5 12 2.5zM8.6 7.2 4.8 3.4l1-1L9.4 6c-.3.3-.6.7-.8 1.2zm6.8 0c-.2-.5-.5-.9-.8-1.2l3.6-3.6 1 1-3.8 3.8zM8.5 10.5H3V9.1h5.5c-.1.5-.1.9 0 1.4zm7 0c.1-.5.1-.9 0-1.4H21v1.4h-5.5zM9 13.8l-4.2 3.8-1-1 4-3.6c.3.3.7.6 1.2.8zm6 0c.5-.2.9-.5 1.2-.8l4 3.6-1 1L15 13.8zm-4.8 1.7L8 20.8l-1.3-.6 2.2-5.4c.4.3.8.5 1.3.7zm3.6 0c.5-.2.9-.4 1.3-.7l2.2 5.4-1.3.6-2.2-5.3z"/></svg>';
 const I={
@@ -165,35 +171,28 @@ tiktok:'<svg viewBox="0 0 24 24"><path d="M19.6 6.3a5 5 0 0 1-3.5-4.1V2h-3.4v13.
 whatsapp:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>',
 github:'<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 1.3.4.7 1.3 0 1.3-.9 0-4.6c0-.4.3-.7.8-.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>',
 code:'<svg viewBox="0 0 24 24"><path d="M8.7 6.3 3.4 11.6a1 1 0 0 0 0 1.4l5.3 5.3 1.8-1.8-4.6-4.6 4.6-4.6-1.8-1.8zm6.6 0-1.8 1.8 4.6 4.6-4.6 4.6 1.8 1.8 5.3-5.3a1 1 0 0 0 0-1.4l-5.3-5.3zM13.8 3l-3.6 18h2.3L16.1 3h-2.3z"/></svg>'};
-
 const sosmed=[['Instagram','@dappak_md','https://instagram.com/dappak_md','#E1306C',I.instagram],
 ['TikTok','@dappak_md','https://tiktok.com/@dappak_md','#000',I.tiktok],
 ['WhatsApp','083879195047','https://wa.me/6283879195047','#25D366',I.whatsapp],
 ['GitHub','@dappak_md','#','#24292E',I.github]];
-document.getElementById('sosmed').innerHTML=sosmed.map(s=>`<a href="${s[2]}" target="_blank"><span class="ic" style="background:${s[3]}">${s[4]}</span><span>${s[0]}<small>${s[1]}</small></span></a>`).join('');
-
+sosmedEl=document.getElementById('sosmed');
+sosmedEl.innerHTML=sosmed.map(s=>`<a href="${s[2]}" target="_blank"><span class="ic" style="background:${s[3]}">${s[4]}</span><span>${s[0]}<small>${s[1]}</small></span></a>`).join('');
 const mq='WEB DEVELOPER ★ VIBE CODER ★ JUNIOR DEVELOPER ★ HTML ★ CSS ★ JAVASCRIPT ★ THREE.JS ★ SUPABASE ★ ';
 mq1.textContent=mq+mq;mq2.textContent=mq+mq;
-
 const lines=["> INITIALIZING DAFFA.EXE...","> LOADING SPIDER SENSE... OK","> MOUNTING PROJECT MODULES... OK","> WELCOME TO MY PORTFOLIO"];
 let li=0,p=0;const type=setInterval(()=>{if(li<lines.length)termText.innerHTML+=lines[li++]+"<br>"},450);
 const load=setInterval(()=>{p+=Math.random()*14;if(p>=100){p=100;clearInterval(load);clearInterval(type);setTimeout(()=>loader.style.display='none',500)}
 barFill.style.width=p+"%";pct.textContent=Math.floor(p)+"%"},220);
-
 const skills=[["HTML5",92,"#E34F26"],["CSS3",90,"#1572B6"],["JavaScript",85,"#D9A400"],["Tailwind CSS",84,"#38BDF8"],["Three.js",72,"#000"],["Supabase",78,"#15965C"],["GitHub",86,"#24292E"],["PHP & MySQL",74,"#777BB4"]];
 skillGrid.innerHTML=skills.map(s=>`<div class="card"><div class="skill-head"><span class="skill-ic" style="background:${s[2]}">${I.code}</span><div><h3 style="margin:0">${s[0]}</h3><b>${s[1]}%</b></div></div><div class="skill-bar"><i style="width:${s[1]}%"></i></div></div>`).join('');
 tags.innerHTML=["HTML5","CSS3","JavaScript","Tailwind","Three.js","Supabase","Git","GitHub","VS Code","Vercel","Netlify","REST API","MySQL","PHP","UI Design","Vibe Coding","AI Tools"].map(t=>`<span class="tag">${I.code}${t}</span>`).join('');
-
 certGrid.innerHTML=[1,2,3,4,5,6].map(i=>`<div class="cert" onclick="certBig.src='certificate${i}.jpg';certModal.style.display='flex'"><img src="certificate${i}.jpg" loading="lazy"><div>CERTIFICATE ${i} <span>LIHAT →</span></div></div>`).join('');
-
 const projects=[
 ["DAP ORDER","Website order produk digital dengan dashboard, katalog, pilihan paket, dan checkout langsung ke WhatsApp.",["HTML","CSS","JavaScript"],"https://daporder-produk.vercel.app"],
 ["PORTFOLIO","Portfolio neo brutalism tema Spiderman, loading terminal, polkadot, marquee nyilang, dan suara click creamy.",["HTML","CSS","JavaScript"],"https://dapp-portfolioid.vercel.app"],
 ["COMING SOON","Project berikutnya lagi dimasak. Website interaktif pake Three.js dan Supabase.",["Three.js","Supabase"],"#"]];
 projectGrid.innerHTML=projects.map((x,i)=>`<div class="card project-card" onclick="if('${x[3]}'!=='#')window.open('${x[3]}','_blank')"><div class="project-num">0${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p><br>${x[2].map(t=>`<span class="tag">${I.code}${t}</span>`).join('')}<br><br><a class="btn white" href="${x[3]}" target="_blank" onclick="event.stopPropagation()">SOURCE</a> <a class="btn" href="${x[3]}" target="_blank" onclick="event.stopPropagation()">LIVE ↗</a></div>`).join('');
-
 memeGrid.innerHTML=["ITU DIA YANG NGE-DEPLOY CODE-NYA!","BUKAN GUE, DIA YANG PUSH KE MAIN!","TENANG, DAFFA YANG FIX BUG-NYA."].map(t=>`<div class="card" onclick="this.querySelector('p').textContent='${t}'">${spider}<p>Klik gue</p></div>`).join('');
-
 addEventListener('scroll',()=>{const h=document.documentElement;const pc=Math.round(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)||0;
 scrollPct.textContent=pc+"%";spidey.style.transform=`translateY(${pc*3}px)`});
 </script>
