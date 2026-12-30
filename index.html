@@ -26,8 +26,8 @@ a{color:inherit;text-decoration:none}svg{width:24px;height:24px;fill:currentColo
 .swipe{margin-top:38px;font-family:'VT323',monospace;font-size:26px;animation:naik 1.3s ease-in-out infinite}
 .swipe-bar{width:150px;height:7px;background:#fff;border:2px solid #000;border-radius:99px;box-shadow:3px 3px 0 #000;animation:naik 1.3s ease-in-out infinite}
 @keyframes naik{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-12px);opacity:1}}
-.reveal{opacity:0;filter:blur(12px);transform:translateY(30px) scale(.98);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);will-change:opacity,filter,transform}
-.reveal.show{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+.reveal{opacity:0;filter:blur(10px);transform:translate3d(0,26px,0) scale(.985);transition:opacity .55s ease,filter .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
 nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
 .logo{font-family:'Silkscreen',monospace;font-weight:700;font-size:20px}.logo span{color:var(--red)}
 .menu{display:flex;gap:20px;font-family:'VT323',monospace;font-size:21px}
@@ -75,22 +75,26 @@ nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px so
 section{padding:75px 5%;max-width:1200px;margin:auto}
 .sec-title{font-size:clamp(30px,6vw,52px);color:var(--red);text-shadow:3px 3px 0 #000;margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.skill-head{display:flex;align-items:center;gap:12px}
+.skill-head{display:flex;align-items:center;gap:12px;animation:goyangKecil 1.8s ease-in-out infinite;transform-origin:left center}
+@keyframes goyangKecil{0%,100%{transform:rotate(-1.2deg) translateX(0)}50%{transform:rotate(1.2deg) translateX(6px)}}
+#skillGrid .card:nth-child(2) .skill-head{animation-delay:.2s}
+#skillGrid .card:nth-child(3) .skill-head{animation-delay:.4s}
+#skillGrid .card:nth-child(4) .skill-head{animation-delay:.6s}
+#skillGrid .card:nth-child(5) .skill-head{animation-delay:.8s}
+#skillGrid .card:nth-child(6) .skill-head{animation-delay:1s}
+#skillGrid .card:nth-child(7) .skill-head{animation-delay:1.2s}
+#skillGrid .card:nth-child(8) .skill-head{animation-delay:1.4s}
 .skill-ic{width:48px;height:48px;border:3px solid #000;border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:3px 3px 0 #000}
 .skill-bar{height:14px;border:2px solid #000;background:#fff;margin-top:14px}.skill-bar i{display:block;height:100%;background:var(--red)}
 .tag{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#000;border:2px solid #000;border-radius:999px;padding:6px 12px;font-weight:700;margin:4px;font-size:13px;box-shadow:2px 2px 0 #000}
 .tag svg{width:16px;height:16px}
 .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
-.cert{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 var(--red);border-radius:16px;overflow:hidden;cursor:pointer;transition:.15s}
-.cert:hover{transform:translate(-4px,-6px) rotate(-.6deg);box-shadow:13px 15px 0 var(--red)}
-.cert:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
+.cert{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 var(--red);border-radius:16px;overflow:hidden;cursor:pointer}
 .cert img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
 .cert div{padding:10px 16px;color:#000;font-family:'VT323',monospace;font-size:23px;display:flex;justify-content:space-between}.cert span{color:var(--red)}
 #certModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1002;display:none;align-items:center;justify-content:center;padding:20px}
 #certModal img{max-width:95vw;max-height:90vh;border:4px solid #000;box-shadow:8px 8px 0 var(--red);border-radius:14px}
-.project-card{position:relative;overflow:hidden;cursor:pointer;transition:.15s}
-.project-card:hover{transform:translate(-4px,-6px) rotate(-.5deg);box-shadow:12px 14px 0 #000}
-.project-card:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000}
+.project-card{position:relative;overflow:hidden;cursor:pointer}
 .project-num{font-family:'Silkscreen',monospace;font-weight:700;font-size:46px;color:transparent;-webkit-text-stroke:2px var(--red);line-height:1}
 .project-card h3{font-family:'Silkscreen',monospace;font-size:22px;color:#fff;margin:12px 0 8px}
 .meme{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
@@ -200,19 +204,20 @@ const mq='WEB DEVELOPER ★ VIBE CODER ★ JUNIOR DEVELOPER ★ HTML ★ CSS ★
 mq1.textContent=mq+mq;mq2.textContent=mq+mq;
 
 function startReveal(){
-  const els=document.querySelectorAll('.badge,.roles span,.window,.hero-grid .card,.sec-title,section .card,.cert,footer');
+  const els=document.querySelectorAll('.window,.hero-grid .card,.sec-title,section .card,.cert,footer');
   els.forEach(el=>el.classList.add('reveal'));
   const io=new IntersectionObserver(entries=>{
-    entries.forEach((e,i)=>{
+    entries.forEach(e=>{
       if(e.isIntersecting){
         const sib=[...e.target.parentElement.children].indexOf(e.target);
-        e.target.style.transitionDelay=(Math.min(sib,6)*0.12)+'s';
+        e.target.style.transitionDelay=(Math.min(sib,5)*0.08)+'s';
         e.target.classList.add('show');
-        io.unobserve(e.target);
-        setTimeout(()=>{e.target.classList.remove('reveal','show');e.target.style.transitionDelay=''},1600);
+      }else{
+        e.target.style.transitionDelay='0s';
+        e.target.classList.remove('show');
       }
     });
-  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:.15,rootMargin:'-6% 0px -6% 0px'});
   els.forEach(el=>io.observe(el));
 }
 let unlocked=false;
@@ -256,7 +261,7 @@ const projects=[
 projectGrid.innerHTML=projects.map((x,i)=>`<div class="card project-card" onclick="if('${x[3]}'!=='#')window.open('${x[3]}','_blank')"><div class="project-num">0${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p><br>${x[2].map(t=>`<span class="tag">${I.code}${t}</span>`).join('')}<br><br><a class="btn white" href="${x[3]}" target="_blank" onclick="event.stopPropagation()">SOURCE</a> <a class="btn" href="${x[3]}" target="_blank" onclick="event.stopPropagation()">LIVE ↗</a></div>`).join('');
 memeGrid.innerHTML=["ITU DIA YANG NGE-DEPLOY CODE-NYA!","BUKAN GUE, DIA YANG PUSH KE MAIN!","TENANG, DAFFA YANG FIX BUG-NYA."].map(t=>`<div class="card" onclick="this.querySelector('p').textContent='${t}'">${spider}<p>Klik gue</p></div>`).join('');
 addEventListener('scroll',()=>{const h=document.documentElement;const pc=Math.round(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)||0;
-scrollPct.textContent=pc+"%";spidey.style.transform=`translateY(${pc*3}px)`});
+scrollPct.textContent=pc+"%";spidey.style.transform=`translateY(${pc*3}px)`},{passive:true});
 </script>
 </body>
 </html>
