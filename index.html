@@ -8,14 +8,26 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--blue:#0B1E4B;--navy:#071633;--red:#E62429;--yellow:#FFD93D}
 body{font-family:'Space Grotesk',sans-serif;background:var(--blue);color:#fff;overflow-x:hidden;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:22px 22px}
+body.locked{overflow:hidden}
 h1,h2{font-family:'Silkscreen',monospace;text-transform:uppercase;line-height:1}
 a{color:inherit;text-decoration:none}svg{width:24px;height:24px;fill:currentColor;flex:none}
-#loader{position:fixed;inset:0;background:var(--navy);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background-image:radial-gradient(rgba(255,255,255,.15) 1.5px,transparent 1.5px);background-size:22px 22px}
+#loader{position:fixed;inset:0;background:var(--navy);z-index:1001;display:flex;align-items:center;justify-content:center;padding:20px;background-image:radial-gradient(rgba(255,255,255,.15) 1.5px,transparent 1.5px);background-size:22px 22px}
 .term{width:min(640px,100%);background:#000;border:4px solid #000;box-shadow:9px 9px 0 var(--red);border-radius:14px;overflow:hidden}
 .term-head{background:var(--red);padding:10px 16px;font-family:'VT323',monospace;font-size:24px;display:flex;justify-content:space-between}
 .term-body{padding:22px;font-family:'VT323',monospace;font-size:22px;line-height:1.5;color:#7CFC9A;min-height:190px}
 .bar{height:22px;border:3px solid #fff;margin:16px 22px 8px;background:#111}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,var(--red) 14px 28px)}
 #pct{text-align:right;padding:0 22px 20px;font-family:'VT323',monospace;font-size:24px}
+#lock{position:fixed;inset:0;z-index:1000;background:var(--navy);background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:22px 22px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;touch-action:none;cursor:grab;transition:transform .65s cubic-bezier(.7,0,.2,1)}
+#lock.open{transform:translateY(-100%)}
+#lock .lock-logo{font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(30px,8vw,48px)}
+#lock .lock-logo span{color:var(--red)}
+#lock .lock-name{background:var(--yellow);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 14px;font-family:'Silkscreen',monospace;font-weight:700;font-size:14px;animation:goyang 1.6s ease-in-out infinite}
+#lock .lock-sub{font-family:'VT323',monospace;font-size:24px;opacity:.9}
+.swipe{margin-top:38px;font-family:'VT323',monospace;font-size:26px;animation:naik 1.3s ease-in-out infinite}
+.swipe-bar{width:150px;height:7px;background:#fff;border:2px solid #000;border-radius:99px;box-shadow:3px 3px 0 #000;animation:naik 1.3s ease-in-out infinite}
+@keyframes naik{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-12px);opacity:1}}
+.reveal{opacity:0;filter:blur(12px);transform:translateY(30px) scale(.98);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);will-change:opacity,filter,transform}
+.reveal.show{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
 nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
 .logo{font-family:'Silkscreen',monospace;font-weight:700;font-size:20px}.logo span{color:var(--red)}
 .menu{display:flex;gap:20px;font-family:'VT323',monospace;font-size:21px}
@@ -24,23 +36,23 @@ nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:4px so
 .btn.white{background:#fff;color:#000}.btn.yellow{background:var(--yellow);color:#000}
 @media(max-width:860px){.menu{display:none}}
 .hero{position:relative;padding:54px 5% 0;text-align:center;overflow:hidden}
-.badge{display:inline-block;background:var(--yellow);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:7px 14px;font-family:'Silkscreen',monospace;font-weight:700;font-size:14px;transform:rotate(-2deg);border-radius:8px}
+.badge{display:inline-block;background:var(--yellow);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:7px 14px;font-family:'Silkscreen',monospace;font-weight:700;font-size:14px;border-radius:8px;animation:goyang 1.8s ease-in-out infinite}
 .roles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.roles span{display:inline-flex;align-items:center;gap:8px;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:999px;padding:6px 16px;font-family:'VT323',monospace;font-size:21px;color:#000}
+.roles span{display:inline-flex;align-items:center;gap:8px;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:999px;padding:6px 16px;font-family:'VT323',monospace;font-size:21px;color:#000;animation:goyang 1.7s ease-in-out infinite}
 .roles svg{width:19px;height:19px}
-.roles span:nth-child(1){background:#fff;transform:rotate(-1.5deg)}
-.roles span:nth-child(2){background:var(--red);color:#fff;transform:rotate(1.5deg)}
-.roles span:nth-child(3){background:var(--yellow);transform:rotate(-1deg)}
+.roles span:nth-child(1){background:#fff}
+.roles span:nth-child(2){background:var(--red);color:#fff;animation-delay:.25s}
+.roles span:nth-child(3){background:var(--yellow);animation-delay:.5s}
 .window{max-width:430px;margin:30px auto 0;background:#000;border:4px solid #000;box-shadow:9px 9px 0 var(--red);border-radius:18px;overflow:hidden;text-align:left}
 .window-head{background:var(--red);border-bottom:4px solid #000;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'VT323',monospace;font-size:27px}
 .win-btns{display:flex;gap:7px}.win-btns span{width:34px;height:34px;background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;font-weight:900;font-family:'Space Grotesk';font-size:18px}
 .win-btns span:last-child{background:var(--red);color:#fff}
 .window-body{position:relative;background:#000}
 .window-body img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block}
-.sticker{position:absolute;background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:5px 11px;font-family:'VT323',monospace;font-size:20px;z-index:3}
-.sticker.tl{top:16px;left:16px;transform:rotate(-3deg)}
-.sticker.br{bottom:64px;right:16px;background:#FF8A7A;transform:rotate(2deg)}
-.sticker.name{left:16px;bottom:16px;background:var(--yellow);font-family:'Silkscreen',monospace;font-weight:700;font-size:13px;padding:8px 11px;animation:goyang 1.6s ease-in-out infinite}
+.sticker{position:absolute;background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:5px 11px;font-family:'VT323',monospace;font-size:20px;z-index:3;animation:goyang 1.6s ease-in-out infinite}
+.sticker.tl{top:16px;left:16px}
+.sticker.br{bottom:64px;right:16px;background:#FF8A7A;animation-delay:.3s}
+.sticker.name{left:16px;bottom:16px;background:var(--yellow);font-family:'Silkscreen',monospace;font-weight:700;font-size:13px;padding:8px 11px;animation-delay:.15s}
 @keyframes goyang{0%,100%{transform:rotate(-2.5deg) translateX(0)}50%{transform:rotate(2deg) translateX(7px)}}
 .checker{height:18px;background:repeating-conic-gradient(var(--red) 0 25%,#000 0 50%) 0 0/26px 26px;border-top:4px solid #000}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:920px;margin:30px auto 0;text-align:left}
@@ -74,7 +86,7 @@ section{padding:75px 5%;max-width:1200px;margin:auto}
 .cert:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
 .cert img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
 .cert div{padding:10px 16px;color:#000;font-family:'VT323',monospace;font-size:23px;display:flex;justify-content:space-between}.cert span{color:var(--red)}
-#certModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+#certModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1002;display:none;align-items:center;justify-content:center;padding:20px}
 #certModal img{max-width:95vw;max-height:90vh;border:4px solid #000;box-shadow:8px 8px 0 var(--red);border-radius:14px}
 .project-card{position:relative;overflow:hidden;cursor:pointer;transition:.15s}
 .project-card:hover{transform:translate(-4px,-6px) rotate(-.5deg);box-shadow:12px 14px 0 #000}
@@ -90,9 +102,17 @@ input,textarea{width:100%;padding:14px;border:3px solid #000;border-radius:10px;
 footer{background:#000;text-align:center;padding:28px;font-family:'VT323',monospace;font-size:21px}
 </style>
 </head>
-<body>
+<body class="locked">
 <div id="loader"><div class="term"><div class="term-head"><span>DAFFA.EXE — TERMINAL</span><span>● ● ●</span></div>
 <div class="term-body" id="termText"></div><div class="bar"><i id="barFill"></i></div><div id="pct">0%</div></div></div>
+
+<div id="lock">
+<div class="lock-logo">DAFFA<span>.</span>EXE</div>
+<div class="lock-name">DAFFA ANDHIKA PRAJA</div>
+<div class="lock-sub">WEB DEVELOPER ★ VIBE CODER</div>
+<div class="swipe">SWIPE UP TO OPEN ↑</div>
+<div class="swipe-bar"></div>
+</div>
 
 <div id="spidey"><svg viewBox="0 0 24 24"><path d="M12 7c1.7 0 3 1.6 3 3.6 0 2.3-1.3 4.4-3 4.4s-3-2.1-3-4.4C9 8.6 10.3 7 12 7zm0-4.5c1 0 1.8.9 1.8 2S13 6.5 12 6.5 10.2 5.6 10.2 4.5 11 2.5 12 2.5zM8.6 7.2 4.8 3.4l1-1L9.4 6c-.3.3-.6.7-.8 1.2zm6.8 0c-.2-.5-.5-.9-.8-1.2l3.6-3.6 1 1-3.8 3.8zM8.5 10.5H3V9.1h5.5c-.1.5-.1.9 0 1.4zm7 0c.1-.5.1-.9 0-1.4H21v1.4h-5.5zM9 13.8l-4.2 3.8-1-1 4-3.6c.3.3.7.6 1.2.8zm6 0c.5-.2.9-.5 1.2-.8l4 3.6-1 1L15 13.8zm-4.8 1.7L8 20.8l-1.3-.6 2.2-5.4c.4.3.8.5 1.3.7zm3.6 0c.5-.2.9-.4 1.3-.7l2.2 5.4-1.3.6-2.2-5.3z"/></svg><small id="scrollPct">0%</small></div>
 <div id="certModal" onclick="this.style.display='none'"><img id="certBig"></div>
@@ -102,7 +122,7 @@ footer{background:#000;text-align:center;padding:28px;font-family:'VT323',monosp
 <a class="btn" href="#kontak">KONTAK →</a></nav>
 
 <header class="hero" id="home">
-<span class="badge">★ PORTFOLIO ★</span>
+<span class="badge">★ PORTFOLIO 2026 ★</span>
 <div class="roles">
 <span><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1zm-2 13h20v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1zm7-9.5-2.2 2.5 2.2 2.5-1.4 1.4L4 11l3.6-4 1.4 1.5zm6 0 1.4-1.5 3.6 4-3.6 4-1.4-1.4 2.2-2.6-2.2-2.5z"/></svg>Web Developer</span>
 <span><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Vibe Coder</span>
@@ -119,14 +139,14 @@ footer{background:#000;text-align:center;padding:28px;font-family:'VT323',monosp
 </div><div class="checker"></div></div>
 
 <div class="hero-grid">
-<div class="card"><h3>ABOUT ME</h3><p>Junior developer dari Bandar Lampung yang suka bikin website, interaktif, dan beda dari yang lain.</p><br><a class="btn yellow" href="#project">LIHAT PROJECT</a></div>
+<div class="card"><h3>TENTANG SINGKAT</h3><p>Junior developer dari Bandar Lampung yang suka bikin website brutalism, interaktif, dan beda dari yang lain.</p><br><a class="btn yellow" href="#project">LIHAT PROJECT</a></div>
 <div class="card"><h3>MY SOCIAL MEDIA</h3><div class="sosmed" id="sosmed"></div></div>
 </div>
 <div class="marquee-wrap"><div class="marquee yellow"><div id="mq2"></div></div><div class="marquee red"><div id="mq1"></div></div></div>
 </header>
 
 <section id="tentang"><h2 class="sec-title">Tentang Saya</h2>
-<div class="card"><p>Halo, saya <b>Daffa Andhika Praja</b> dari <b>Bandar Lampung</b>. Saya seorang <b>Web Developer</b> dan <b>Junior Developer</b> yang suka <b>vibe coding</b>, eksperimen UI, dan bikin website mobile and katalog produk.</p></div></section>
+<div class="card"><p>Halo, saya <b>Daffa Andhika Praja</b> dari <b>Bandar Lampung</b>. Saya seorang <b>Web Developer</b> dan <b>Junior Developer</b> yang suka <b>vibe coding</b>, eksperimen UI brutalism, dan bikin website yang cepat jadi tapi tetap kece.</p></div></section>
 
 <section id="skill"><h2 class="sec-title">Skill Saya</h2><div class="grid" id="skillGrid"></div>
 <br><div class="card"><h3>TOOLS & TECH STACK</h3><div id="tags"></div></div></section>
@@ -142,7 +162,7 @@ footer{background:#000;text-align:center;padding:28px;font-family:'VT323',monosp
 <input name="nama" placeholder="Nama kamu" required><textarea name="pesan" rows="4" placeholder="Pesan kamu" required></textarea>
 <button class="btn yellow" type="submit">KIRIM VIA WHATSAPP →</button></form>
 </div></section>
-<footer>© 2026 DAFFA ANDHIKA PRAJA - DappakDev</footer>
+<footer>© 2026 DAFFA ANDHIKA PRAJA — Bandar Lampung</footer>
 
 <script>
 let audioCtx;
@@ -175,13 +195,55 @@ const sosmed=[['Instagram','@dappak_md','https://instagram.com/dappak_md','#E130
 ['TikTok','@dappak_md','https://tiktok.com/@dappak_md','#000',I.tiktok],
 ['WhatsApp','083879195047','https://wa.me/6283879195047','#25D366',I.whatsapp],
 ['GitHub','@dappak_md','#','#24292E',I.github]];
-sosmedEl=document.getElementById('sosmed');
-sosmedEl.innerHTML=sosmed.map(s=>`<a href="${s[2]}" target="_blank"><span class="ic" style="background:${s[3]}">${s[4]}</span><span>${s[0]}<small>${s[1]}</small></span></a>`).join('');
+document.getElementById('sosmed').innerHTML=sosmed.map(s=>`<a href="${s[2]}" target="_blank"><span class="ic" style="background:${s[3]}">${s[4]}</span><span>${s[0]}<small>${s[1]}</small></span></a>`).join('');
 const mq='WEB DEVELOPER ★ VIBE CODER ★ JUNIOR DEVELOPER ★ HTML ★ CSS ★ JAVASCRIPT ★ THREE.JS ★ SUPABASE ★ ';
 mq1.textContent=mq+mq;mq2.textContent=mq+mq;
+
+function startReveal(){
+  const els=document.querySelectorAll('.badge,.roles span,.window,.hero-grid .card,.sec-title,section .card,.cert,footer');
+  els.forEach(el=>el.classList.add('reveal'));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const sib=[...e.target.parentElement.children].indexOf(e.target);
+        e.target.style.transitionDelay=(Math.min(sib,6)*0.12)+'s';
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+        setTimeout(()=>{e.target.classList.remove('reveal','show');e.target.style.transitionDelay=''},1600);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+}
+let unlocked=false;
+function unlock(){
+  if(unlocked)return;unlocked=true;clickSound();
+  lock.classList.add('open');
+  document.body.classList.remove('locked');
+  setTimeout(()=>{lock.style.display='none';startReveal()},350);
+}
+let startY=null;
+lock.addEventListener('touchstart',e=>startY=e.touches[0].clientY,{passive:true});
+lock.addEventListener('touchmove',e=>{
+  if(startY===null)return;
+  const dy=startY-e.touches[0].clientY;
+  if(dy>0)lock.style.transform=`translateY(${-dy}px)`;
+  if(dy>90){lock.style.transform='';unlock()}
+},{passive:true});
+lock.addEventListener('touchend',()=>{if(!unlocked)lock.style.transform='';startY=null});
+lock.addEventListener('mousedown',e=>startY=e.clientY);
+addEventListener('mousemove',e=>{
+  if(startY===null||unlocked)return;
+  const dy=startY-e.clientY;
+  if(dy>0)lock.style.transform=`translateY(${-dy}px)`;
+  if(dy>90){lock.style.transform='';unlock()}
+});
+addEventListener('mouseup',()=>{if(!unlocked&&lock.style.display!=='none')lock.style.transform='';startY=null});
+lock.addEventListener('click',unlock);
+
 const lines=["> INITIALIZING DAFFA.EXE...","> LOADING SPIDER SENSE... OK","> MOUNTING PROJECT MODULES... OK","> WELCOME TO MY PORTFOLIO"];
 let li=0,p=0;const type=setInterval(()=>{if(li<lines.length)termText.innerHTML+=lines[li++]+"<br>"},450);
-const load=setInterval(()=>{p+=Math.random()*14;if(p>=100){p=100;clearInterval(load);clearInterval(type);setTimeout(()=>loader.style.display='none',500)}
+const load=setInterval(()=>{p+=Math.random()*14;if(p>=100){p=100;clearInterval(load);clearInterval(type);setTimeout(()=>{loader.style.display='none';lock.style.display='flex'},500)}
 barFill.style.width=p+"%";pct.textContent=Math.floor(p)+"%"},220);
 const skills=[["HTML5",92,"#E34F26"],["CSS3",90,"#1572B6"],["JavaScript",85,"#D9A400"],["Tailwind CSS",84,"#38BDF8"],["Three.js",72,"#000"],["Supabase",78,"#15965C"],["GitHub",86,"#24292E"],["PHP & MySQL",74,"#777BB4"]];
 skillGrid.innerHTML=skills.map(s=>`<div class="card"><div class="skill-head"><span class="skill-ic" style="background:${s[2]}">${I.code}</span><div><h3 style="margin:0">${s[0]}</h3><b>${s[1]}%</b></div></div><div class="skill-bar"><i style="width:${s[1]}%"></i></div></div>`).join('');
